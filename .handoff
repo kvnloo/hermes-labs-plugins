@@ -1,0 +1,14 @@
+HANDOFF (plugins-wave, 2026-11-23)
+Who continues: Kevin (owner), or the parent factory agent once Kevin decides on the drafts in
+  ~/.hermes/profiles/tek/workspace/factory/drafts/plugins-wave.md (nothing posted yet).
+Why this is kept:
+- Clones official/ and labs/ hold local refs prN (fetched upstream PR heads) plus labs branches
+  fix/copilot-exchange-lock-lease (ddbbae3) and fix/copilot-context-cache-monotonic-test (5bb4ccc).
+  Both branches are pushed to kvnloo/hermes-labs-plugins at those exact SHAs. The prN refs are
+  upstream PR heads, so nothing in these clones exists only here.
+- wt/*-redN worktrees: upstream main with PR N's test files checked out (the RED receipts in the
+  draft). Their "dirty" state is upstream PR content, not our work. Keep them until the drafts
+  are posted, so the receipts can be rerun.
+Disposal once the drafts are posted or dropped:
+  git -C <clone> worktree remove --force <wt>, then delete the plugins-wave dir.
+  This needs the owner's approval: it force-removes a dirty tree and runs rm -rf.
